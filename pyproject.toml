@@ -9,6 +9,8 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "A"]
 extend-ignore = ["B008"]  # FastAPI dependency injection
 
 [tool.pytest.ini_options]
+# Ensure application imports work when pytest is invoked by CI as a console script.
+pythonpath = ["."]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
